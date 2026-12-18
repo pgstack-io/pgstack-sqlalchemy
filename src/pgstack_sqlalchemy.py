@@ -5,7 +5,13 @@ import json
 from alembic import op
 from sqlalchemy.engine import Engine
 from sqlalchemy import text, event
-from starlette.middleware.base import BaseHTTPMiddleware
+
+try:
+    from starlette.middleware.base import BaseHTTPMiddleware
+except ImportError:
+    class BaseHTTPMiddleware:
+        def __init__(self, *args, **kwargs):
+            raise ImportError("PgStackFastAPIMiddleware requires starlette: pip install 'pgstack-sqlalchemy[fastapi]'")
 
 @event.listens_for(Engine, "before_cursor_execute", retval=True)
 def __pass_pgstack_context(conn, cursor, statement, parameters, context, executemany):

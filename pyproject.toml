@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pgstack-sqlalchemy"
-version = "0.1.0"
+version = "0.1.1"
 authors = [
   { name="Evgeny Li" },
 ]
@@ -37,6 +37,9 @@ dependencies = [
     "typing-extensions>=4.8.0",
 ]
 license = { file = "LICENSE" }
+
+[project.optional-dependencies]
+fastapi = ["starlette"]
 
 [project.urls]
 Homepage = "https://github.com/pgstack-io/pgstack-sqlalchemy"
