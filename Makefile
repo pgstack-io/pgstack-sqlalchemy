@@ -1,3 +1,5 @@
+.PHONY: build
+
 setup:
 	virtualenv venv
 
@@ -7,9 +9,9 @@ install:
 	pip install --upgrade build
 
 build:
-	source ./venv/bin/activate && \
-	python -m build && \
-	twine check dist/*
+	rm -rf -- build dist src/pgstack_sqlalchemy.egg-info
+	./venv/bin/python -m build
+	./venv/bin/python -m twine check dist/*
 
 publish-test:
 	source ./venv/bin/activate && \
