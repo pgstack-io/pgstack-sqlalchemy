@@ -1,3 +1,6 @@
 venv/
 dist/
-src/bemi_sqlalchemy.egg-info/
+src/*.egg-info/
+build/
+__pycache__/
+*.pyc

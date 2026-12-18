@@ -4,11 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bemi-sqlalchemy"
-version = "0.0.2"
+version = "0.0.3"
 authors = [
-  { name="Evgeny Li", email="evgeny@bemi.io" },
+  { name="Evgeny Li", email="evgeny@pgstack.io" },
 ]
-description = "Automatic data change tracking for SQLAlchemy"
+description = "DEPRECATED: Renamed to pgstack-sqlalchemy. Automatic data change tracking for SQLAlchemy"
 readme = "README.md"
 requires-python = ">=3.8"
 classifiers = [
@@ -34,11 +34,12 @@ classifiers = [
 dependencies = [
     "alembic",
     "sqlalchemy",
+    "starlette",
     "typing-extensions>=4.8.0",
 ]
 license = { file = "LICENSE" }
 
 [project.urls]
-Homepage = "https://github.com/BemiHQ/bemi-sqlalchemy"
-Issues = "https://github.com/BemiHQ/bemi-sqlalchemy/issues"
-Documentation = "https://docs.bemi.io/orms/sqlalchemy"
+Homepage = "https://github.com/pgstack-io/pgstack-sqlalchemy"
+Issues = "https://github.com/pgstack-io/pgstack-sqlalchemy/issues"
+Documentation = "https://pgstack.io/docs/audit/orms/sqlalchemy"

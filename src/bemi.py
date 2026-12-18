@@ -1,3 +1,4 @@
+import warnings
 from contextvars import ContextVar
 import re
 import json
@@ -6,6 +7,12 @@ from alembic import op
 from sqlalchemy.engine import Engine
 from sqlalchemy import text, event
 from starlette.middleware.base import BaseHTTPMiddleware
+
+warnings.warn(
+    "bemi-sqlalchemy has been renamed to pgstack-sqlalchemy. Please migrate to pgstack-sqlalchemy.",
+    DeprecationWarning,
+    stacklevel=2,
+)
 
 @event.listens_for(Engine, "before_cursor_execute", retval=True)
 def __pass_bemi_context(conn, cursor, statement, parameters, context, executemany):
